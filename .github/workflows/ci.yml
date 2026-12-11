@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: actions/setup-node@v4
         with:
-          version: latest
+          node-version: 22
       - name: Start local Supabase and apply migrations
-        run: supabase start
+        run: npx --yes supabase@latest start
       - name: Run database tests
         run: |
           for f in supabase/tests/*.sql; do
@@ -27,7 +27,7 @@ jobs:
           done
       - name: Stop Supabase
         if: always()
-        run: supabase stop --no-backup
+        run: npx --yes supabase@latest stop --no-backup || true
 
   app:
     name: Lint, types, unit tests, build
