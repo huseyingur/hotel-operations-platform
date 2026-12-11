@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "Otel Operasyon Platformu",
+    "tagline": "Günlük operasyon, tek yerden."
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "retry": "Tekrar dene",
+    "error": "Bir şeyler ters gitti.",
+    "empty": "Gösterilecek bir şey yok.",
+    "notFound": "Sayfa bulunamadı."
+  },
+  "login": {
+    "title": "Giriş yap",
+    "username": "Kullanıcı adı",
+    "pin": "PIN",
+    "submit": "Giriş"
+  }
+}

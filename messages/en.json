@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "Hotel Operations Platform",
+    "tagline": "Daily operations, in one place."
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "error": "Something went wrong.",
+    "empty": "Nothing to show.",
+    "notFound": "Page not found."
+  },
+  "login": {
+    "title": "Sign in",
+    "username": "Username",
+    "pin": "PIN",
+    "submit": "Sign in"
+  }
+}
