@@ -18,11 +18,13 @@ jobs:
           version: latest
       - name: Start local Supabase and apply migrations
         run: supabase start
-      - name: Run RLS tests
+      - name: Run database tests
         run: |
-          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=0 \
-            -f supabase/tests/rls_foundation.sql 2>&1 | tee rls-output.txt
-          grep -q "ROLLBACK_OK: 20 checks passed" rls-output.txt
+          for f in supabase/tests/*.sql; do
+            echo "== $f"
+            psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -f "$f" 2>&1 | tee out.txt
+            grep -q "ROLLBACK_OK" out.txt || { echo "TEST FILE FAILED: $f"; exit 1; }
+          done
       - name: Stop Supabase
         if: always()
         run: supabase stop --no-backup
