@@ -1,3 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: Database migrations and RLS tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start local Supabase and apply migrations
+        run: supabase start
+      - name: Run RLS tests
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=0 \
+            -f supabase/tests/rls_foundation.sql 2>&1 | tee rls-output.txt
+          grep -q "ROLLBACK_OK: 20 checks passed" rls-output.txt
+      - name: Stop Supabase
+        if: always()
+        run: supabase stop --no-backup
+
   app:
     name: Lint, types, unit tests, build
     runs-on: ubuntu-latest
