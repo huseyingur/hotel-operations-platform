@@ -1,0 +1,5 @@
+# Minimal config. Run `supabase init` in Codespaces to regenerate the full file if needed.
+project_id = "hotel-operations-platform"
+
+[db]
+major_version = 17
