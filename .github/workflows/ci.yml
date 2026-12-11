@@ -45,12 +45,8 @@ jobs:
       # No lockfile yet: install, then publish the generated package-lock.json as an artifact
       # so it can be downloaded and committed. After that, switch this step to `npm ci`.
       - if: steps.detect.outputs.has_app == 'true'
-        run: npm install
-      - if: steps.detect.outputs.has_app == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: package-lock.json
+        run: npm ci
+
       - if: steps.detect.outputs.has_app == 'true'
         run: npm run lint
       - if: steps.detect.outputs.has_app == 'true'
