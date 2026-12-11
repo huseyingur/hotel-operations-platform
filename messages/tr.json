@@ -14,6 +14,33 @@
     "title": "Giriş yap",
     "username": "Kullanıcı adı",
     "pin": "PIN",
-    "submit": "Giriş"
+    "submit": "Giriş",
+    "pending": "Giriş yapılıyor…",
+    "errors": {
+      "invalid": "Kullanıcı adı veya PIN hatalı.",
+      "wait": "Çok fazla deneme. {seconds} saniye sonra tekrar deneyin.",
+      "unavailable": "Şu anda giriş yapılamıyor. Biraz sonra tekrar deneyin."
+    }
+  },
+  "home": {
+    "welcome": "Hoş geldiniz, {name}",
+    "notMember": "Bu hesap henüz bir otele bağlı değil. Yöneticinize başvurun.",
+    "changePin": "PIN değiştir",
+    "signOut": "Çıkış"
+  },
+  "account": {
+    "pin": {
+      "title": "PIN değiştir",
+      "intro": "Devam etmeden önce kendi PIN'inizi belirleyin.",
+      "newPin": "Yeni PIN (en az 6 rakam)",
+      "confirm": "Yeni PIN (tekrar)",
+      "submit": "Kaydet",
+      "pending": "Kaydediliyor…",
+      "errors": {
+        "mismatch": "PIN'ler eşleşmiyor.",
+        "tooShort": "PIN en az 6 rakamdan oluşmalı.",
+        "failed": "PIN değiştirilemedi. Tekrar deneyin."
+      }
+    }
   }
 }
