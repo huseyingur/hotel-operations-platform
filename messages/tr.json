@@ -42,5 +42,61 @@
         "failed": "PIN değiştirilemedi. Tekrar deneyin."
       }
     }
+  },
+  "nav": {
+    "today": "Bugün",
+    "tasks": "Görevler",
+    "me": "Ben"
+  },
+  "priority": {
+    "low": "Düşük",
+    "normal": "Normal",
+    "high": "Yüksek",
+    "urgent": "Acil"
+  },
+  "today": {
+    "title": "Bugün",
+    "overdue": "Gecikmiş",
+    "empty": "Açık göreviniz yok.",
+    "complete": "Tamamla",
+    "undo": "Geri al",
+    "progress": "{done}/{total} tamamlandı",
+    "due": "Bitiş {time}",
+    "doneToday": "Bugün tamamlananlar",
+    "error": "İşlem yapılamadı. Tekrar deneyin."
+  },
+  "tasks": {
+    "title": "Görevler",
+    "new": "Yeni görev",
+    "tabOpen": "Açık",
+    "tabDone": "Tamamlanan",
+    "tabCancelled": "İptal",
+    "empty": "Gösterilecek görev yok.",
+    "cancel": "İptal et",
+    "cancelReason": "İptal nedeni (en az 3 karakter)",
+    "reopen": "Yeniden aç",
+    "reason": "Neden: {reason}"
+  },
+  "newTask": {
+    "title": "Yeni görev",
+    "name": "Başlık",
+    "description": "Açıklama",
+    "category": "Kategori",
+    "priority": "Öncelik",
+    "department": "Departman",
+    "allDepartments": "Tüm departmanlar",
+    "shift": "Vardiya",
+    "anyShift": "Her vardiya",
+    "due": "Bitiş saati",
+    "assignees": "Atananlar",
+    "items": "Checklist maddeleri (her satıra bir madde)",
+    "submit": "Oluştur",
+    "error": "Görev oluşturulamadı. Alanları kontrol edin."
+  },
+  "me": {
+    "title": "Hesabım",
+    "name": "Ad",
+    "username": "Kullanıcı adı",
+    "hotel": "Otel"
   }
 }
