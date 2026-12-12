@@ -42,5 +42,61 @@
         "failed": "Could not change the PIN. Please try again."
       }
     }
+  },
+  "nav": {
+    "today": "Today",
+    "tasks": "Tasks",
+    "me": "Me"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "today": {
+    "title": "Today",
+    "overdue": "Overdue",
+    "empty": "No open tasks.",
+    "complete": "Complete",
+    "undo": "Undo",
+    "progress": "{done}/{total} done",
+    "due": "Due {time}",
+    "doneToday": "Completed today",
+    "error": "Could not do that. Please try again."
+  },
+  "tasks": {
+    "title": "Tasks",
+    "new": "New task",
+    "tabOpen": "Open",
+    "tabDone": "Done",
+    "tabCancelled": "Cancelled",
+    "empty": "No tasks to show.",
+    "cancel": "Cancel task",
+    "cancelReason": "Reason (at least 3 characters)",
+    "reopen": "Reopen",
+    "reason": "Reason: {reason}"
+  },
+  "newTask": {
+    "title": "New task",
+    "name": "Title",
+    "description": "Description",
+    "category": "Category",
+    "priority": "Priority",
+    "department": "Department",
+    "allDepartments": "All departments",
+    "shift": "Shift",
+    "anyShift": "Any shift",
+    "due": "Due time",
+    "assignees": "Assignees",
+    "items": "Checklist items (one per line)",
+    "submit": "Create",
+    "error": "Could not create the task. Check the fields."
+  },
+  "me": {
+    "title": "My account",
+    "name": "Name",
+    "username": "Username",
+    "hotel": "Hotel"
   }
 }

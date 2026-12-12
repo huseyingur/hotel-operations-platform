@@ -55,12 +55,12 @@ export const getSession = cache(async (): Promise<Session | null> => {
   };
 });
 
-export async function getPermissions(hotelId: string): Promise<string[]> {
+export const getPermissions = cache(async (hotelId: string): Promise<string[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("my_permissions", { p_hotel: hotelId });
   if (error || !Array.isArray(data)) return [];
   return data as string[];
-}
+});
 
 /** Server-side guard. Throws when the permission is missing. RLS remains the real authority. */
 export async function requirePermission(hotelId: string, key: string): Promise<void> {
