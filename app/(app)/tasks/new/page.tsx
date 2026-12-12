@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
+import { PendingButton } from "@/components/pending-button";
 import { ErrorState } from "@/components/states";
-import { getPermissions, getSession } from "@/lib/auth/session";
+import { getSession } from "@/lib/auth/session";
 import { getHotelContext } from "@/lib/data/hotel";
 import { getMessages } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/i18n/server";
@@ -16,12 +17,12 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
   const session = await getSession();
   if (!session?.member) redirect("/login");
   const hotelId = session.member.hotel.id;
-  const permissions = await getPermissions(hotelId);
+  const permissions = session.permissions;
   if (!permissions.includes("tasks.create")) redirect("/today");
 
   const messages = getMessages(await getRequestLocale(session));
   const t = messages.newTask;
-  const ctx = await getHotelContext(hotelId);
+  const ctx = await getHotelContext();
 
   const supabase = await createClient();
   const { data } = await supabase
@@ -112,9 +113,9 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
           {t.items}
           <textarea name="items" rows={4} maxLength={5000} className={input} />
         </label>
-        <button type="submit" className="rounded-md bg-brand px-4 py-3 font-medium text-brand-fg">
+        <PendingButton type="submit" className="rounded-md bg-brand px-4 py-3 font-medium text-brand-fg">
           {t.submit}
-        </button>
+        </PendingButton>
       </form>
     </main>
   );

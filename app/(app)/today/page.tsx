@@ -21,7 +21,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const locale = await getRequestLocale(session);
   const messages = getMessages(locale);
   const t = messages.today;
-  const ctx = await getHotelContext(member.hotel.id);
+  const ctx = await getHotelContext();
   const now = new Date();
   const today = businessDateOf(now, ctx.timezone, ctx.dayStart);
 

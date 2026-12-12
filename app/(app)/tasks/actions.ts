@@ -21,6 +21,11 @@ const createSchema = z.object({
   items: z.string().max(5000).optional(),
 });
 
+const TABS = ["open", "done", "cancelled"];
+function tabOf(value: FormDataEntryValue | null): string {
+  return typeof value === "string" && TABS.includes(value) ? value : "open";
+}
+
 export async function createTaskAction(formData: FormData) {
   const parsed = createSchema.safeParse({
     title: formData.get("title"),
@@ -37,7 +42,7 @@ export async function createTaskAction(formData: FormData) {
   if (!parsed.success || !assignees.success || !session?.member) redirect("/tasks/new?error=1");
 
   const hotelId = session.member.hotel.id; // never taken from the form
-  const ctx = await getHotelContext(hotelId);
+  const ctx = await getHotelContext();
   const businessDate = businessDateOf(new Date(), ctx.timezone, ctx.dayStart);
   const d = parsed.data;
   const items = (d.items ?? "")
@@ -70,19 +75,23 @@ export async function cancelTaskAction(formData: FormData) {
   const id = z.string().uuid().safeParse(formData.get("taskId"));
   const reason = z.string().trim().min(3).max(500).safeParse(formData.get("reason"));
   if (!id.success || !reason.success) redirect("/tasks?error=1");
+  const tab = tabOf(formData.get("status"));
   const supabase = await createClient();
   const { error } = await supabase.rpc("cancel_task", { p_task: id.data, p_reason: reason.data });
   revalidatePath("/tasks");
   revalidatePath("/today");
-  if (error) redirect("/tasks?error=1");
+  if (error) redirect(`/tasks?status=${tab}&error=1`);
+  redirect(`/tasks?status=${tab}`);
 }
 
 export async function reopenTaskFromListAction(formData: FormData) {
   const id = z.string().uuid().safeParse(formData.get("taskId"));
   if (!id.success) redirect("/tasks?error=1");
+  const tab = tabOf(formData.get("status"));
   const supabase = await createClient();
   const { error } = await supabase.rpc("reopen_task", { p_task: id.data });
   revalidatePath("/tasks");
   revalidatePath("/today");
-  if (error) redirect("/tasks?error=1");
+  if (error) redirect(`/tasks?status=${tab}&error=1`);
+  redirect(`/tasks?status=${tab}`);
 }

@@ -29,6 +29,7 @@ export async function changePin(_prev: PinState, formData: FormData): Promise<Pi
         app_metadata: { ...user.app_metadata, must_change_pin: false },
       });
       if (flagError) return { error: "failed" };
+      await supabase.auth.refreshSession(); // new token without the temporary-PIN flag
     }
   } catch {
     return { error: "failed" };
