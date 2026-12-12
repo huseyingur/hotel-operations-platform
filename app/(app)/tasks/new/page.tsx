@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { PendingButton } from "@/components/pending-button";
 import { ErrorState } from "@/components/states";
 import { getPermissions, getSession } from "@/lib/auth/session";
 import { getHotelContext } from "@/lib/data/hotel";
@@ -112,9 +113,9 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
           {t.items}
           <textarea name="items" rows={4} maxLength={5000} className={input} />
         </label>
-        <button type="submit" className="rounded-md bg-brand px-4 py-3 font-medium text-brand-fg">
+        <PendingButton type="submit" className="rounded-md bg-brand px-4 py-3 font-medium text-brand-fg">
           {t.submit}
-        </button>
+        </PendingButton>
       </form>
     </main>
   );

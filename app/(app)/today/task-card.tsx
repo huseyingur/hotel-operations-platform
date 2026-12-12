@@ -1,3 +1,4 @@
+import { PendingButton } from "@/components/pending-button";
 import { completeTaskAction, reopenTaskAction, setItemAction } from "./actions";
 
 export type TaskItem = { id: string; label: string; sort_order: number; done: boolean };
@@ -69,7 +70,7 @@ export function TaskCard({ task, overdue, tags, dueLabel, labels }: Props) {
                 <form action={setItemAction}>
                   <input type="hidden" name="itemId" value={item.id} />
                   <input type="hidden" name="done" value={String(!item.done)} />
-                  <button
+                  <PendingButton
                     type="submit"
                     aria-pressed={item.done}
                     className="flex min-h-12 w-full items-center gap-3 text-left"
@@ -78,7 +79,7 @@ export function TaskCard({ task, overdue, tags, dueLabel, labels }: Props) {
                       {item.done ? "☑" : "☐"}
                     </span>
                     <span className={item.done ? "text-muted line-through" : ""}>{item.label}</span>
-                  </button>
+                  </PendingButton>
                 </form>
               </li>
             ))}
@@ -89,18 +90,18 @@ export function TaskCard({ task, overdue, tags, dueLabel, labels }: Props) {
       {!isDone && items.length === 0 ? (
         <form action={completeTaskAction} className="mt-3">
           <input type="hidden" name="taskId" value={task.id} />
-          <button type="submit" className="min-h-12 w-full rounded-md bg-brand px-4 py-3 font-medium text-brand-fg">
+          <PendingButton type="submit" className="min-h-12 w-full rounded-md bg-brand px-4 py-3 font-medium text-brand-fg">
             {labels.complete}
-          </button>
+          </PendingButton>
         </form>
       ) : null}
 
       {isDone ? (
         <form action={reopenTaskAction} className="mt-2">
           <input type="hidden" name="taskId" value={task.id} />
-          <button type="submit" className="text-sm text-brand underline">
+          <PendingButton type="submit" className="text-sm text-brand underline">
             {labels.undo}
-          </button>
+          </PendingButton>
         </form>
       ) : null}
     </li>

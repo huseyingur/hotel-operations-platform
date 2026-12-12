@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { PendingButton } from "@/components/pending-button";
 import { EmptyState, ErrorState } from "@/components/states";
 import { getPermissions, getSession } from "@/lib/auth/session";
 import { getHotelContext } from "@/lib/data/hotel";
@@ -114,6 +115,7 @@ export default async function TasksPage({
                       <summary className="cursor-pointer text-sm text-danger">{t.cancel}</summary>
                       <form action={cancelTaskAction} className="mt-2 flex flex-col gap-2">
                         <input type="hidden" name="taskId" value={row.id} />
+                        <input type="hidden" name="status" value={status} />
                         <input
                           name="reason"
                           required
@@ -122,18 +124,19 @@ export default async function TasksPage({
                           placeholder={t.cancelReason}
                           className="rounded-md border border-slate-300 px-3 py-2"
                         />
-                        <button type="submit" className="rounded-md bg-danger px-3 py-2 text-white">
+                        <PendingButton type="submit" className="rounded-md bg-danger px-3 py-2 text-white">
                           {t.cancel}
-                        </button>
+                        </PendingButton>
                       </form>
                     </details>
                   ) : null}
                   {row.status !== "open" && (row.status === "done" || canCancel) ? (
                     <form action={reopenTaskFromListAction}>
                       <input type="hidden" name="taskId" value={row.id} />
-                      <button type="submit" className="text-sm text-brand underline">
+                        <input type="hidden" name="status" value={status} />
+                      <PendingButton type="submit" className="text-sm text-brand underline">
                         {t.reopen}
-                      </button>
+                      </PendingButton>
                     </form>
                   ) : null}
                 </div>
