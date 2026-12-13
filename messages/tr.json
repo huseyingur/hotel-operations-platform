@@ -46,7 +46,8 @@
   "nav": {
     "today": "Bugün",
     "tasks": "Görevler",
-    "me": "Ben"
+    "me": "Ben",
+    "people": "Kişiler"
   },
   "priority": {
     "low": "Düşük",
@@ -98,5 +99,31 @@
     "name": "Ad",
     "username": "Kullanıcı adı",
     "hotel": "Otel"
+  },
+  "people": {
+    "title": "Kişiler",
+    "add": "Kişi ekle",
+    "inactive": "Pasif",
+    "displayName": "Ad soyad",
+    "username": "Kullanıcı adı",
+    "usernameHint": "Küçük harf, rakam, nokta, tire veya alt çizgi; 2-39 karakter.",
+    "roles": "Roller",
+    "departments": "Departmanlar",
+    "create": "Oluştur",
+    "tempPin": "Geçici PIN",
+    "tempPinNote": "Bu PIN yalnızca bir kez gösterilir. Kişiye iletin; ilk girişte kendi PIN'ini belirleyecek.",
+    "resetPin": "PIN sıfırla",
+    "saveAccess": "Erişimi kaydet",
+    "deactivate": "Pasifleştir",
+    "reactivate": "Yeniden etkinleştir",
+    "saved": "Kaydedildi.",
+    "selfLocked": "Kendi hesabınızın rollerini ve durumunu değiştiremezsiniz.",
+    "adminLocked": "Bu kişi yönetici; yalnızca rolleri yönetme yetkisi olanlar değiştirebilir.",
+    "errors": {
+      "invalid": "Alanları kontrol edin (en az bir rol seçin).",
+      "taken": "Bu kullanıcı adı zaten kullanılıyor.",
+      "forbidden": "Bu işlem için yetkiniz yok.",
+      "failed": "İşlem yapılamadı. Tekrar deneyin."
+    }
   }
 }
