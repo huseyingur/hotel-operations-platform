@@ -46,7 +46,9 @@
   "nav": {
     "today": "Today",
     "tasks": "Tasks",
-    "me": "Me"
+    "me": "Me",
+    "people": "People",
+    "templates": "Templates"
   },
   "priority": {
     "low": "Low",
@@ -98,5 +100,88 @@
     "name": "Name",
     "username": "Username",
     "hotel": "Hotel"
+  },
+  "people": {
+    "title": "People",
+    "add": "Add person",
+    "inactive": "Inactive",
+    "displayName": "Full name",
+    "username": "Username",
+    "usernameHint": "Lowercase letters, digits, dot, dash or underscore; 2-39 characters.",
+    "roles": "Roles",
+    "departments": "Departments",
+    "create": "Create",
+    "tempPin": "Temporary PIN",
+    "tempPinNote": "This PIN is shown only once. Give it to the person; they will set their own PIN at first sign-in.",
+    "resetPin": "Reset PIN",
+    "saveAccess": "Save access",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "saved": "Saved.",
+    "selfLocked": "You cannot change your own roles or status.",
+    "adminLocked": "This person is an admin; only people who can manage roles may change them.",
+    "errors": {
+      "invalid": "Check the fields (choose at least one role).",
+      "taken": "That username is already taken.",
+      "forbidden": "You are not allowed to do this.",
+      "failed": "Could not do that. Please try again."
+    }
+  },
+  "templates": {
+    "title": "Templates",
+    "new": "New template",
+    "empty": "No templates yet.",
+    "inactive": "Archived",
+    "itemCount": "{n} items",
+    "create": "Create template",
+    "save": "Save",
+    "saved": "Saved.",
+    "rules": "Repeat schedule",
+    "noRules": "No repeat schedule for this template.",
+    "addRule": "Add repeat schedule",
+    "frequency": "Frequency",
+    "freqWeekly": "Weekly",
+    "freqMonthly": "Monthly",
+    "weekdaysLabel": "Days of the week (for weekly)",
+    "monthDayLabel": "Day of month (for monthly; 0 = last day)",
+    "startDate": "Start",
+    "endDate": "End (optional)",
+    "saveRule": "Save schedule",
+    "pause": "Pause",
+    "resume": "Resume",
+    "createNow": "Create a task now",
+    "archive": "Archive",
+    "restore": "Restore",
+    "fields": {
+      "name": "Title",
+      "description": "Description",
+      "category": "Category",
+      "priority": "Priority",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "shift": "Shift",
+      "anyShift": "Any shift",
+      "due": "Due time",
+      "items": "Checklist items (one per line)"
+    },
+    "schedule": {
+      "daily": "Every day",
+      "weekly": "Weekly: {days}",
+      "monthDay": "Day {day} of every month",
+      "monthLast": "Last day of every month",
+      "weekdays": {
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat",
+        "7": "Sun"
+      }
+    },
+    "errors": {
+      "invalid": "Check the fields.",
+      "failed": "Could not do that. Please try again."
+    }
   }
 }

@@ -46,7 +46,9 @@
   "nav": {
     "today": "Bugün",
     "tasks": "Görevler",
-    "me": "Ben"
+    "me": "Ben",
+    "people": "Kişiler",
+    "templates": "Şablonlar"
   },
   "priority": {
     "low": "Düşük",
@@ -98,5 +100,88 @@
     "name": "Ad",
     "username": "Kullanıcı adı",
     "hotel": "Otel"
+  },
+  "people": {
+    "title": "Kişiler",
+    "add": "Kişi ekle",
+    "inactive": "Pasif",
+    "displayName": "Ad soyad",
+    "username": "Kullanıcı adı",
+    "usernameHint": "Küçük harf, rakam, nokta, tire veya alt çizgi; 2-39 karakter.",
+    "roles": "Roller",
+    "departments": "Departmanlar",
+    "create": "Oluştur",
+    "tempPin": "Geçici PIN",
+    "tempPinNote": "Bu PIN yalnızca bir kez gösterilir. Kişiye iletin; ilk girişte kendi PIN'ini belirleyecek.",
+    "resetPin": "PIN sıfırla",
+    "saveAccess": "Erişimi kaydet",
+    "deactivate": "Pasifleştir",
+    "reactivate": "Yeniden etkinleştir",
+    "saved": "Kaydedildi.",
+    "selfLocked": "Kendi hesabınızın rollerini ve durumunu değiştiremezsiniz.",
+    "adminLocked": "Bu kişi yönetici; yalnızca rolleri yönetme yetkisi olanlar değiştirebilir.",
+    "errors": {
+      "invalid": "Alanları kontrol edin (en az bir rol seçin).",
+      "taken": "Bu kullanıcı adı zaten kullanılıyor.",
+      "forbidden": "Bu işlem için yetkiniz yok.",
+      "failed": "İşlem yapılamadı. Tekrar deneyin."
+    }
+  },
+  "templates": {
+    "title": "Şablonlar",
+    "new": "Yeni şablon",
+    "empty": "Henüz şablon yok.",
+    "inactive": "Arşivde",
+    "itemCount": "{n} madde",
+    "create": "Şablonu oluştur",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "rules": "Tekrar programı",
+    "noRules": "Bu şablon için tekrar programı yok.",
+    "addRule": "Tekrar programı ekle",
+    "frequency": "Sıklık",
+    "freqWeekly": "Haftalık",
+    "freqMonthly": "Aylık",
+    "weekdaysLabel": "Haftanın günleri (haftalık için)",
+    "monthDayLabel": "Ayın günü (aylık için; 0 = son gün)",
+    "startDate": "Başlangıç",
+    "endDate": "Bitiş (isteğe bağlı)",
+    "saveRule": "Programı kaydet",
+    "pause": "Duraklat",
+    "resume": "Sürdür",
+    "createNow": "Şimdi görev oluştur",
+    "archive": "Arşivle",
+    "restore": "Arşivden çıkar",
+    "fields": {
+      "name": "Başlık",
+      "description": "Açıklama",
+      "category": "Kategori",
+      "priority": "Öncelik",
+      "department": "Departman",
+      "allDepartments": "Tüm departmanlar",
+      "shift": "Vardiya",
+      "anyShift": "Her vardiya",
+      "due": "Bitiş saati",
+      "items": "Checklist maddeleri (her satıra bir madde)"
+    },
+    "schedule": {
+      "daily": "Her gün",
+      "weekly": "Haftalık: {days}",
+      "monthDay": "Her ayın {day}. günü",
+      "monthLast": "Her ayın son günü",
+      "weekdays": {
+        "1": "Pzt",
+        "2": "Sal",
+        "3": "Çar",
+        "4": "Per",
+        "5": "Cum",
+        "6": "Cmt",
+        "7": "Paz"
+      }
+    },
+    "errors": {
+      "invalid": "Alanları kontrol edin.",
+      "failed": "İşlem yapılamadı. Tekrar deneyin."
+    }
   }
 }
