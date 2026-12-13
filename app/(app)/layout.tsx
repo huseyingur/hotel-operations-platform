@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { NavLinks, type NavItem } from "@/components/nav-links";
-import { getPermissions, getSession } from "@/lib/auth/session";
+import { getSession } from "@/lib/auth/session";
 import { getMessages } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/i18n/server";
 import { signOut } from "../actions";
@@ -27,7 +27,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     );
   }
 
-  const permissions = await getPermissions(session.member.hotel.id);
+  const permissions = session.permissions;
   const items: NavItem[] = [{ href: "/today", label: messages.nav.today }];
   if (permissions.includes("tasks.create") || permissions.includes("tasks.view_all")) {
     items.push({ href: "/tasks", label: messages.nav.tasks });

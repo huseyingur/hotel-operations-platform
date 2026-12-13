@@ -11,6 +11,7 @@ async function run(fn: string, args: Record<string, unknown>) {
   revalidatePath("/today");
   revalidatePath("/tasks");
   if (error) redirect("/today?error=1");
+  redirect("/today");
 }
 
 const idSchema = z.string().uuid();
