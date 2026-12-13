@@ -32,6 +32,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (permissions.includes("tasks.create") || permissions.includes("tasks.view_all")) {
     items.push({ href: "/tasks", label: messages.nav.tasks });
   }
+  if (permissions.includes("people.manage")) {
+    items.push({ href: "/people", label: messages.nav.people });
+  }
   items.push({ href: "/me", label: messages.nav.me });
 
   return (

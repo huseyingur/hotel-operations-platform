@@ -46,7 +46,8 @@
   "nav": {
     "today": "Today",
     "tasks": "Tasks",
-    "me": "Me"
+    "me": "Me",
+    "people": "People"
   },
   "priority": {
     "low": "Low",
@@ -98,5 +99,31 @@
     "name": "Name",
     "username": "Username",
     "hotel": "Hotel"
+  },
+  "people": {
+    "title": "People",
+    "add": "Add person",
+    "inactive": "Inactive",
+    "displayName": "Full name",
+    "username": "Username",
+    "usernameHint": "Lowercase letters, digits, dot, dash or underscore; 2-39 characters.",
+    "roles": "Roles",
+    "departments": "Departments",
+    "create": "Create",
+    "tempPin": "Temporary PIN",
+    "tempPinNote": "This PIN is shown only once. Give it to the person; they will set their own PIN at first sign-in.",
+    "resetPin": "Reset PIN",
+    "saveAccess": "Save access",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "saved": "Saved.",
+    "selfLocked": "You cannot change your own roles or status.",
+    "adminLocked": "This person is an admin; only people who can manage roles may change them.",
+    "errors": {
+      "invalid": "Check the fields (choose at least one role).",
+      "taken": "That username is already taken.",
+      "forbidden": "You are not allowed to do this.",
+      "failed": "Could not do that. Please try again."
+    }
   }
 }
